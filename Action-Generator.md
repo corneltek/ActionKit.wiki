@@ -1,8 +1,19 @@
-Action generator accepts different kinds of action template.
+Action Generator accepts different kinds of action template. it helps you write less code, and provides more flexibility.
+
+There are two kinds of ActionTemplate:
+
+- `ActionKit\ActionTemplate\FileBasedActionTemplate`
+- `ActionKit\ActionTemplate\CodeGenActionTemplate`
+
+`FileBasedActionTemplate` is based on Twig Template engine, you can specify a twig template and template arguments to generate a action class. There is a built-in template in ActionKit, which is named as `@ActionKit/RecordAction.html.twig`, and that's used for generating record related actions.
+
+`CodeGenActionTemplate` is based on `CodeGen` and `ClassTemplate` package, it uses PHP to describe AST, and use the AST to generate PHP code. `CodeGenActionTemplate` is more flexible than `FileBasedActionTemplate`, because you can describe the class with properties, traits, methods... programatically.
+
 
 To generate action from FileBasedActionTemplate:
 
 ```php
+use ActionKit\ActionTemplate\FileBasedActionTemplate;
 $generator = new ActionKit\ActionGenerator();
 
 // register action template to generator
