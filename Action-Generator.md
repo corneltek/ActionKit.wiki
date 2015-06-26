@@ -2,7 +2,7 @@ Action generator accepts different kinds of action template.
 
 To generate action from FileBasedActionTemplate:
 
-```
+```php
 $generator = new ActionKit\ActionGenerator();
 
 // register action template to generator
