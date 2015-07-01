@@ -1,9 +1,15 @@
+### Description
+
+Action Schema is where you define your inputs, they are usually connected with form fields. by defining the parameters with `param(string fieldName)`, you can validate, canonicalize, filter the input values automatically by the out-of-box ActionKit features.
+
+
 ### Synopsis
 
 ```php
-class Action 
+use ActionKit\Action;
+class CreateProduct extends Action
 {
-    function schema()
+    public function schema()
     {
         $this->param('id')->type('integer');
         $this->param('title')->type('string');
@@ -18,7 +24,6 @@ class Action
 ```
 
 ### Action schema methods
-
 
 * param(string $columnName):
 
