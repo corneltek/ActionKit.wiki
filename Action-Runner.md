@@ -31,9 +31,9 @@ $generator->registerTemplate('RecordActionTemplate', new RecordActionTemplate);
 // Action template for updating record ordering field
 $generator->registerTemplate('UpdateOrderingRecordActionTemplate', new UpdateOrderingRecordActionTemplate);
 
-$action = new ActionRunner($container);
-$action->registerAutoloader();
+$runner = new ActionRunner($container);
+$runner->registerAutoloader();
 
 $output = fopen("php://output", "w");
-$result = $runner->handleWith($output, $_REQUEST);
+$result = $runner->handleWith($output, $_REQUEST, $_FILES);
 ```
